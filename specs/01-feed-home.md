@@ -1,6 +1,6 @@
 # SPEC 01 — Home fiel al feed del prototipo
 
-> **Status:** Draft
+> **Status:** Implemented
 > **Depends on:** —
 > **Date:** 2026-12-03
 > **Objective:** Replicar la pantalla `feed.dc.html` como home (`/`) con datos mock, shell responsive y enlaces inertes, sin autenticación ni base de datos.
@@ -457,23 +457,23 @@ config/navigation.tsx ──────┴─► SidebarContent ─► NavLink
 
 ## Acceptance criteria
 
-- [ ] `/` muestra el feed completo sin errores en consola.
-- [ ] El route group no cambia la URL: la home sigue siendo `/` y no hay rutas duplicadas.
-- [ ] En `1440×900` se ven sidebar de 248px, contenido de 760px y los tres posts con el copy exacto.
-- [ ] En `390×844` y `360×800` no hay scroll horizontal; sidebar oculta y top bar visible.
-- [ ] La hamburguesa abre el drawer; backdrop, `Escape` y el botón de cierre lo cierran; el body no scrollea mientras está abierto.
-- [ ] Al cruzar a `≥1024px`, el drawer se cierra y el scroll del body se restaura.
-- [ ] Al cerrar el drawer, el foco vuelve a la hamburguesa.
-- [ ] “Feed” aparece activo con `aria-current="page"`; los demás destinos son inertes, no navegan ni producen 404.
-- [ ] No existe ningún `href="#"` en la pantalla.
-- [ ] Se ven Fredoka y Nunito; no queda Geist ni Arial en la UI.
-- [ ] Los componentes de dominio reciben `header`, `post`, `navItem` o `teacher`; no hay props llamadas `data`, `item` o `type`.
-- [ ] Todos los colores, sombras y radios salen de tokens; no hay hex sueltos en componentes.
-- [ ] Fondo `#F6ECDF`, tarjetas `#FFFDF9`, bordes `#ECE0D0`, badges y avatares con los hex del prototipo.
-- [ ] El placeholder de foto mide 200px de alto y conserva borde dashed y label.
-- [ ] `npm run lint`, `npx next typegen && npx tsc --noEmit` y `npm run build` pasan.
-- [ ] Capturas finales guardadas en `.playwright-mcp/` (desktop y móvil).
-- [ ] No se agregaron dependencias ni rutas nuevas.
+- [x] `/` muestra el feed completo sin errores en consola.
+- [x] El route group no cambia la URL: la home sigue siendo `/` y no hay rutas duplicadas.
+- [x] En `1440×900` se ven sidebar de 248px, contenido de 760px y los tres posts con el copy exacto.
+- [x] En `390×844` y `360×800` no hay scroll horizontal; sidebar oculta y top bar visible.
+- [x] La hamburguesa abre el drawer; backdrop, `Escape` y el botón de cierre lo cierran; el body no scrollea mientras está abierto.
+- [x] Al cruzar a `≥1024px`, el drawer se cierra y el scroll del body se restaura.
+- [x] Al cerrar el drawer, el foco vuelve a la hamburguesa.
+- [x] “Feed” aparece activo con `aria-current="page"`; los demás destinos son inertes, no navegan ni producen 404.
+- [x] No existe ningún `href="#"` en la pantalla.
+- [x] Se ven Fredoka y Nunito; no queda Geist ni Arial en la UI.
+- [x] Los componentes de dominio reciben `header`, `post`, `navItem` o `teacher`; no hay props llamadas `data`, `item` o `type`.
+- [x] Todos los colores, sombras y radios salen de tokens; no hay hex sueltos en componentes.
+- [x] Fondo `#F6ECDF`, tarjetas `#FFFDF9`, bordes `#ECE0D0`, badges y avatares con los hex del prototipo.
+- [x] El placeholder de foto mide 200px de alto y conserva borde dashed y label.
+- [x] `npm run lint`, `npx next typegen && npx tsc --noEmit` y `npm run build` pasan.
+- [x] Capturas finales guardadas en `.playwright-mcp/` (desktop y móvil).
+- [x] No se agregaron dependencias ni rutas nuevas.
 
 ## Decisions
 
