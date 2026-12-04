@@ -41,9 +41,9 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## Contexto del proyecto
 
-- App de guardería con UI en español. `app/` todavía es el boilerplate de `create-next-app`; el objetivo visual real está en `references/pantallas/*.dc.html` y `references/screenshots/`.
+- App de guardería con UI en español. La home (`/`) ya implementa el feed del prototipo; el objetivo visual real de cada pantalla está en `references/pantallas/*.dc.html` y `references/screenshots/`.
 - `references/` son prototipos estáticos (HTML + `support.js`), no código de la app. No los importes a `app/`: portéalos a componentes React/Tailwind. ESLint ya ignora `references/` y `.playwright-mcp/`.
-- Los prototipos definen la tipografía (Fredoka / Nunito) y la paleta cálida; `app/layout.tsx` aún usa Geist como placeholder. Al construir pantallas, la referencia manda.
+- Los prototipos definen la tipografía (Fredoka / Nunito) y la paleta cálida; `app/layout.tsx` ya carga esas fuentes. Al construir pantallas, la referencia manda.
 
 ## Comandos
 
@@ -57,16 +57,24 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 ## Arquitectura y convenciones
 
 - App Router en la raíz (`app/`), sin `src/`. Alias `@/*` → `./*`.
-- `app/layout.tsx` es el layout raíz y usa el tipo generado `LayoutProps<"/">`; `app/page.tsx` es la home.
+- `app/layout.tsx` es el layout raíz y usa el tipo generado `LayoutProps<"/">`; la home vive en `app/(app)/page.tsx` (route group para compartir el shell, la URL sigue siendo `/`).
 - Next.js 16.5.0 con Turbopack, `cacheComponents: true` y `partialPrefetching: true` (no son defaults). Antes de tocar caché, params o datos de request, lee `node_modules/next/dist/docs/`: con Cache Components suele hacer falta `<Suspense>` y se usa `'use cache'` en vez del caching clásico de `fetch`.
 - Tailwind v4 se carga con el loader `@tailwindcss/turbopack` declarado en `next.config.ts`; no hay `tailwind.config`. Mantén `@import "tailwindcss"` y `@theme inline` en `app/globals.css`.
 
 ## Flujo spec-driven
 
-- `/spec` crea `specs/NN-slug.md` (la carpeta `specs/` aún no existe). Estados: `Draft`, `In review`, `Approved`, `Implemented`, `Obsolete`.
+- `/spec` crea `specs/NN-slug.md`. Estados: `Draft`, `In review`, `Approved`, `Implemented`, `Obsolete`.
 - `/spec-impl NN-slug` solo implementa specs en `Approved` y trabaja en la rama `spec-NN-slug`.
-- `specs/.spec-config.yml` (se crea con el primer spec) controla `AutoCreateBranch` (default `true`) y `AutoCommitSteps` (default `false`). No commitees pasos salvo que esté en `true`.
+- `/verify-spec NN-slug` verifica los criterios de aceptación con evidencia real, corrige lo que falle y marca los checks comprobados (ver abajo).
+- `specs/.spec-config.yml` controla `AutoCreateBranch` (actual: `false`) y `AutoCommitSteps` (actual: `false`). No commitees pasos salvo que esté en `true`. `/verify-spec` tampoco commitea ni cambia el estado del spec: eso lo decides tú.
 - Las skills están vendorizadas en `.agents/skills/` y fijadas en `skills-lock.json`; no las edites sin actualizar el lock.
+
+## Agentes y comandos
+
+- `.opencode/agents/spec-verifier.md` define el agente **spec-verifier** (`mode: all`): recibe un spec (`NN-slug`, `NN` o ruta), clasifica cada criterio (estático, comando, framework o visual), usa Context7 para APIs de Next.js/React/Tailwind y Playwright para UI/comportamiento, corre `lint`, typecheck y `build`, y aplica el arreglo mínimo cuando algo falla.
+- Alcance de escritura del agente: solo `specs/**`, `app/**`, `components/**`, `config/**`, `data/**`, `types/**`, `lib/**` y `utils/**`. No edita dependencias, archivos generados, skills ni los bloques `BEGIN/END:nextjs-*`.
+- Guarda capturas en `.playwright-mcp/` (`spec-NN-<viewport>.png`) y devuelve un informe con criterio → PASS/FAIL → evidencia, correcciones y pendientes. Puede dejar el servidor corriendo; indícalo al terminar.
+- `.opencode/commands/verify-spec.md` expone el comando `/verify-spec` (invoca al agente). Sin argumento pregunta qué spec verificar; verifica uno a la vez salvo que pidas varios.
 
 ## MCP
 
